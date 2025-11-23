@@ -13,6 +13,7 @@ IntelliSense autocomplete for Next.js 15/16 Route Segment Config exports with au
 ## Supported Route Segment Configs
 
 ### Core Options
+
 - **`dynamic`** - Controls rendering strategy (auto, force-dynamic, force-static, error)
   - Next.js 16: Shows migration hints for `cacheComponents` when applicable
 - **`fetchCache`** - Data caching strategies (7 options from aggressive caching to no-store)
@@ -50,16 +51,19 @@ export const revalidate = 60;
 ## Version Detection
 
 The extension automatically reads your `package.json` to detect the Next.js version and:
+
 - Shows version-appropriate options
 - Hides deprecated options in newer versions
 - Displays migration hints when using deprecated features
 - Filters out removed options (e.g., `experimental-edge` runtime in Next.js 15+)
 
-## Future Enhancements
+## Future To-do's
 
-The following features are planned for future releases:
+I kinda want to implement this, I want to first see how useful it could be (i want it to hurt first)
+these were suggest by claude.
 
 ### Next.js 16 Advanced Caching Features
+
 - [ ] `"use cache"` directive autocomplete (file/component/function level)
 - [ ] `cacheLife()` function parameter suggestions with presets (seconds, minutes, hours, days, weeks, max)
 - [ ] `cacheTag()` function autocomplete with tag name suggestions
@@ -68,6 +72,7 @@ The following features are planned for future releases:
 - [ ] Context-aware suggestions based on file type (page, layout, route handler)
 
 ### Enhanced Developer Experience
+
 - [ ] Quick fixes for deprecated options with automatic migration
 - [ ] Hover documentation for existing config values
 - [ ] Code snippets for common config combinations
@@ -82,6 +87,7 @@ None at this time. Please report issues on the [GitHub repository](https://githu
 ### 1.0.0
 
 Initial release with:
+
 - Support for all Next.js 15/16 Route Segment Config options
 - Automatic version detection from package.json
 - Deprecation warnings for Next.js 16
