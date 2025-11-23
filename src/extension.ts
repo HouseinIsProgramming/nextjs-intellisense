@@ -470,7 +470,95 @@ export function activate(context: vscode.ExtensionContext) {
     "'"
   );
 
-  context.subscriptions.push(nextjsProvider);
+  const directivesProvider = vscode.languages.registerCompletionItemProvider(
+    ["typescript", "typescriptreact", "javascript", "javascriptreact"],
+    {
+      provideCompletionItems(document, position) {
+        const fileName = document.fileName;
+        const isInAppDir = fileName.includes('/app/');
+
+        if (!isInAppDir) {
+          return undefined;
+        }
+
+        console.log(`---------------position.line===${position.line}`)
+        if (position.line !== 0) {
+          return undefined;
+        }
+
+        const lineText = document.lineAt(position).text;
+        const charBeforeCursor = lineText.charAt(position.character - 1);
+
+        console.log(`------------${charBeforeCursor}`)
+        if (charBeforeCursor !== '"' && charBeforeCursor !== "'") {
+          return undefined;
+        }
+
+        console.log("doing the trim thing")
+        console.log(lineText.trim().length)
+        if (lineText.trim().length > 2) {
+          return undefined;
+        }
+        console.log("done with the trim thing")
+
+        const workspaceRoot = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+        const nextVersion = workspaceRoot ? getNextJsVersion(workspaceRoot) : null;
+        const isNext16Plus = nextVersion && nextVersion.major >= 16;
+        const isNext15Plus = nextVersion && nextVersion.major >= 15;
+
+        const directives = [
+          {
+            label: '"use client"',
+            detail: 'Client Component - Renders on the client side with access to browser APIs',
+            insertText: 'use client',
+          },
+          {
+            label: '"use server"',
+            detail: 'Server Actions - Execute code on the server (Next.js 13.4+)',
+            insertText: 'use server',
+          },
+        ];
+
+        if (isNext15Plus) {
+          directives.push({
+            label: '"use cache"',
+            detail: 'Cache directive - Cache data in your Next.js application (Next.js 15+)',
+            insertText: 'use cache',
+          });
+        }
+
+        if (isNext16Plus) {
+          directives.push(
+            {
+              label: '"use cache: private"',
+              detail: 'Private cache - Runtime prefetching of personalized content (Next.js 16+)',
+              insertText: 'use cache: private',
+            },
+            {
+              label: '"use cache: remote"',
+              detail: 'Remote cache - Enable caching in dynamic contexts (Next.js 16+)',
+              insertText: 'use cache: remote',
+            }
+          );
+        }
+
+        return directives.map(directive => {
+          const item = new vscode.CompletionItem(
+            directive.label,
+            vscode.CompletionItemKind.Keyword
+          );
+          item.detail = directive.detail;
+          item.insertText = directive.insertText;
+          item.sortText = '0' + directive.label;
+          return item;
+        });
+      },
+    },
+    '"',
+    "'"
+  );
+
+  context.subscriptions.push(nextjsProvider, directivesProvider);
 }
 
 export function deactivate() {

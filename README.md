@@ -54,6 +54,9 @@ export const revalidate = 60;
 
 The extension automatically reads your `package.json` to detect the Next.js version and:
 
+- "export cost ..." config completionss
+- use directives completions at the top of the file
+
 - Shows version-appropriate options
 - Hides deprecated options in newer versions
 - Displays migration hints when using deprecated features
