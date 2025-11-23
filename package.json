@@ -1,9 +1,9 @@
 {
-  "name": "nextjs-config-discovery",
-  "displayName": "Next.js Config Discovery",
+  "name": "nextjs-config-intellisense",
+  "displayName": "Next.js Config IntelliSense",
   "description": "IntelliSense for Next.js 15/16 Route Segment Config exports with automatic version detection",
-  "version": "1.0.0",
-  "publisher": "your-publisher-name",
+  "version": "0.0.1",
+  "publisher": "HouseinIsProgramming",
   "engines": {
     "vscode": "^1.96.0"
   },

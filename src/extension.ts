@@ -44,6 +44,14 @@ export function activate(context: vscode.ExtensionContext) {
     ["typescript", "typescriptreact", "javascript", "javascriptreact"],
     {
       provideCompletionItems(document, position) {
+        const fileName = document.fileName;
+        const isRouteFile = /\/(page|layout|route|template|loading|error|not-found|default)\.(tsx?|jsx?)$/.test(fileName);
+        const isInAppDir = fileName.includes('/app/');
+
+        if (!isRouteFile || !isInAppDir) {
+          return undefined;
+        }
+
         const linePrefix = document
           .lineAt(position)
           .text.substr(0, position.character);

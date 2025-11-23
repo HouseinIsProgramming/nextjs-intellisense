@@ -1,4 +1,4 @@
-# Next.js Config Discovery
+# Next.js Config IntelliSense
 
 IntelliSense autocomplete for Next.js 15/16 Route Segment Config exports with automatic version detection and deprecation warnings.
 
