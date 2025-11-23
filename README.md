@@ -2,6 +2,8 @@
 
 IntelliSense autocomplete for Next.js 15/16 Route Segment Config exports with automatic version detection and deprecation warnings.
 
+![Next.js Config IntelliSense Demo](nextjsintellisense.gif)
+
 ## Features
 
 - **Smart Autocomplete**: Type `export const` in Next.js route files to get IntelliSense suggestions for all route segment config options
@@ -84,7 +86,7 @@ None at this time. Please report issues on the [GitHub repository](https://githu
 
 ## Release Notes
 
-### 1.0.0
+### 0.0.1
 
 Initial release with:
 
